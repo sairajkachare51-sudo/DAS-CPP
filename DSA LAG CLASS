@@ -1,0 +1,153 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+#define MAX 10
+
+class stack
+{
+private:
+    string books[MAX];
+    int top;
+
+public:
+    // Constructor
+    stack()
+    {
+        top = -1;
+    }
+
+    // Push operation
+    void push(string book)
+    {
+        if (top == MAX - 1)
+        {
+            cout << "Stack Overflow! No space for more books." << endl;
+            return;
+        }
+
+        books[++top] = book;
+        cout << book << " returned successfully." << endl;
+    }
+
+    // Pop operation
+    void pop()
+    {
+        if (top == -1)
+        {
+            cout << "Stack Underflow! No books to arrange." << endl;
+            return;
+        }
+
+        cout << books[top] << " arranged on the shelf." << endl;
+        top--;
+    }
+
+    // Peek operation
+    void peek()
+    {
+        if (top == -1)
+        {
+            cout << "Stack Underflow! No books in stack." << endl;
+            return;
+        }
+
+        cout << "Top Book: " << books[top] << endl;
+    }
+
+    // Display stack
+    void display()
+    {
+        if (top == -1)
+        {
+            cout << "Stack is empty." << endl;
+            return;
+        }
+
+        cout << "Books in stack (top to bottom):" << endl;
+        for (int i = top; i >= 0; i--)
+        {
+            cout << books[i] << endl;
+        }
+    }
+};
+
+int main()
+{
+    stack s;
+    int choice;
+    string book;
+
+    do
+    {
+        cout << "\n=== Library Stack Menu ===\n";
+        cout << "1. Return Book (Push)\n";
+        cout << "2. Arrange Book (Pop)\n";
+        cout << "3. Top Book (Peek)\n";
+        cout << "4. Display Stack\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        cin.ignore(); // clear newline from input buffer
+
+        switch (choice)
+        {
+        case 1:
+            cout << "Enter book name: ";
+            getline(cin, book);
+            s.push(book);
+            break;
+
+        case 2:
+            s.pop();
+            break;
+
+        case 3:
+            s.peek();
+            break;
+
+        case 4:
+            s.display();
+            break;
+
+        case 5:
+            cout << "Exiting program..." << endl;
+            break;
+
+        default:
+            cout << "Invalid choice! Try again." << endl;
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
+
+// //---------output--------
+// === Library Stack Menu ===
+// 1. Return Book (Push)
+// 2. Arrange Book (Pop)
+// 3. Top Book (Peek)
+// 4. Display Stack
+// 5. Exit
+// Enter your choice: 1
+// Enter book name: sairaj
+// sairaj returned successfully.
+
+// === Library Stack Menu ===
+// 1. Return Book (Push)
+// 2. Arrange Book (Pop)
+// 3. Top Book (Peek)
+// 4. Display Stack
+// 5. Exit
+// Enter your choice: 2
+// sairaj arranged on the shelf.
+
+// === Library Stack Menu ===
+// 1. Return Book (Push)
+// 2. Arrange Book (Pop)
+// 3. Top Book (Peek)
+// 4. Display Stack
+// 5. Exit
+// Enter your choice: 
